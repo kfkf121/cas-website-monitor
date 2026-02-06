@@ -1,0 +1,13 @@
+{
+  "websites": [
+    "https://example.com"
+  ],
+  "email": {
+    "enabled": false,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "your-email@gmail.com",
+    "sender_password": "your-app-password",
+    "recipient_email": "notify-me@email.com"
+  }
+}

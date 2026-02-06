@@ -1,0 +1,62 @@
+name: Website Monitor
+
+on:
+  # Run every hour
+  schedule:
+    - cron: '0 * * * *'
+
+  # Allow manual trigger
+  workflow_dispatch:
+
+jobs:
+  check-websites:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore snapshots cache
+        uses: actions/cache@v4
+        with:
+          path: snapshots
+          key: website-snapshots-${{ github.run_id }}
+          restore-keys: |
+            website-snapshots-
+
+      - name: Run monitor
+        env:
+          EMAIL_ENABLED: ${{ secrets.EMAIL_ENABLED }}
+          SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+        run: python monitor.py
+
+      - name: Save snapshots
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: snapshots
+          key: website-snapshots-${{ github.run_id }}
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitor-results-${{ github.run_number }}
+          path: results.json
+          retention-days: 30
+
+      - name: Commit snapshot updates
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add snapshots/ || true
+          git diff --staged --quiet || git commit -m "Update website snapshots [skip ci]"
+          git push || true

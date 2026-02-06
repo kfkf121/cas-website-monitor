@@ -1,0 +1,11 @@
+# Don't commit sensitive config if using local secrets
+# config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+
+# OS
+.DS_Store
