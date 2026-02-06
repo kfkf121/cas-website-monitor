@@ -1,6 +1,14 @@
 {
   "websites": [
-    "https://example.com"
+    "https://www.casact.org/news",
+    "https://www.casact.org/exam/exam-mas-i-modern-actuarial-statistics-i",
+    "https://www.casact.org/exam/exam-mas-ii-modern-actuarial-statistics-ii",
+    "https://www.casact.org/exam/exam-5-basic-ratemaking-and-est-claim-liabilities",
+    "https://www.casact.org/exam/exam-6u-regulation-and-financial-reporting-us",
+    "https://www.casact.org/exam/property-casualty-predictive-analytics-pcpa",
+    "https://www.soa.org/education/exam-req/edu-exam-astam/",
+    "https://www.soa.org/education/exam-req/edu-exam-astam/study/",
+    "https://www.soa.org/education/exam-req/syllabus-study-materials/edu-updates-exam-astam/"
   ],
   "email": {
     "enabled": false,
